@@ -1,0 +1,12 @@
+.venv/
+.latchloop/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+wheels/
+.coverage
+.pytest_cache/
+.DS_Store

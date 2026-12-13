@@ -1,0 +1,36 @@
+{
+  "scope": "Synthetic local comparison only. Lease time advances virtually. Wall time varies by host.",
+  "command": "python -m latchloop compare --runs 100 --every 4",
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "transitions": "0.9.3",
+    "six": "1.17.0"
+  },
+  "results": {
+    "runs_per_arm": 100,
+    "interrupt_every": 4,
+    "interruptions_per_arm": 25,
+    "clock": "virtual lease time; wall-clock timings exclude real waiting",
+    "arms": {
+      "append_only": {
+        "done": 100,
+        "attempts": 125,
+        "publications": 125,
+        "duplicates": 25,
+        "receipts_reused": 0,
+        "observed_median_ms": 3.337,
+        "observed_p95_ms": 5.233
+      },
+      "idempotent": {
+        "done": 100,
+        "attempts": 125,
+        "publications": 100,
+        "duplicates": 0,
+        "receipts_reused": 25,
+        "observed_median_ms": 3.008,
+        "observed_p95_ms": 4.57
+      }
+    }
+  }
+}

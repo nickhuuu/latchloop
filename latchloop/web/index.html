@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Latchloop • Recovery lab</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="#283ded"/>
+        <path d="M16 8H9v15c0 4 4 7 8 7s7-3 7-7v-8c0-2-2-4-5-4s-5 2-5 5v6a3 3 0 0 0 6 0v-4m9-9v19" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.8"/>
+      </svg>
+      Latchloop <span>Recovery lab</span>
+    </div>
+    <div class="live"><i></i>Local simulation</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="overline">FIELD TEST 01 / LOST ACKNOWLEDGEMENT</div>
+      <h1>One approval. One post.</h1>
+      <p>Approve a draft, interrupt delivery after the board writes it, then recover the run. Watch what changes on each side of the checkpoint.</p>
+    </section>
+    <section class="toolbar" aria-label="Run controls">
+      <div class="select-box">
+        <label for="scenario">Release fixture</label>
+        <select id="scenario" aria-label="Release fixture"></select>
+        <button id="new" class="primary" disabled>＋ New run</button>
+      </div>
+      <div class="select-box">
+        <label for="recent">Run history</label>
+        <select id="recent" aria-label="Run history" disabled><option>None yet</option></select>
+        <button id="reload" aria-label="Refresh current run" title="Refresh current run">↻</button>
+      </div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <section class="card initial" id="empty">
+      <span class="flag">SANDBOX</span>
+      <h2>Start with a synthetic release.</h2>
+      <p>The agent filters internal changes and prepares a public note. You decide whether it should be posted to a separate local database.</p>
+      <button class="primary" id="start" disabled>Prepare first draft →</button>
+    </section>
+    <div id="workbench" hidden>
+      <div class="status-line">
+        <div><span id="phase" class="flag"></span> <span id="run-id"></span></div>
+        <div id="proof"></div>
+      </div>
+      <div class="columns">
+        <section class="card proposal">
+          <div class="caption"><span>01 / Proposed action</span><span id="revision"></span></div>
+          <article>
+            <div class="paper-top"><b>Release notes</b><span id="format"></span></div>
+            <h2 id="title"></h2>
+            <ul id="items"></ul>
+            <div class="checksum"><span>SHA-256</span> <code id="digest"></code></div>
+          </article>
+          <div class="intent" id="intent" aria-live="polite"></div>
+          <div class="actions" id="actions"></div>
+        </section>
+        <section class="card ledger">
+          <div class="caption"><span>02 / Delivery ledger</span><span>SQLite × 2</span></div>
+          <div class="meters">
+            <div><span>Attempts</span><strong id="attempts"></strong></div>
+            <div><span>Board posts</span><strong id="posts"></strong></div>
+            <div><span>Acknowledged</span><strong id="acks"></strong></div>
+          </div>
+          <div id="observation" aria-live="polite"></div>
+          <dl>
+            <div><dt>Stable effect key</dt><dd id="key"></dd></div>
+            <div><dt>Board receipt</dt><dd id="board-receipt"></dd></div>
+            <div><dt>Run receipt</dt><dd id="run-receipt"></dd></div>
+          </dl>
+          <details>
+            <summary>Inspect the local board</summary>
+            <pre id="payload"></pre>
+          </details>
+        </section>
+      </div>
+      <section class="card journal">
+        <div class="caption"><span>03 / Event journal</span><span id="count"></span></div>
+        <ol id="events"></ol>
+        <details>
+          <summary>View raw events and replay checksum</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>Loopback only · No model key · No public posts <b>Latchloop / 0.1</b></footer>
+</body>
+</html>
